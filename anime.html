@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top-panel">
+
+   <div class="filters">
+    <button class="filter-btn active" data-filter="list">Список</button>
+    <button class="filter-btn" data-filter="watched">Просмотрено</button>
+</div>
+
+</div>
+
+<header>
+    <button onclick="location.href='index.html'" class="back-btn">← назад</button>
+</header>
+
+<div class="anime-container">
+
+    <div class="anime-card" data-id="aot">
+        <a href="https://animego.me/anime/temnoe-sobranie-2334#player" target="_blank">
+            <h2 class="anime-title">темное собрание</h2>
+        </a>
+        <img src="https://media1.tenor.com/m/v_qJmrmJ7osAAAAC/dark-gathering-tongue.gif">
+        <button class="watch-btn">отметить как просмотрено</button>
+    </div>
+
+    <div class="anime-card" data-id="jjk">
+        <a href="ССЫЛКА_НА_АНИМЕ2" target="_blank">
+            <h2 class="anime-title">класс превосходства</h2>
+        </a>
+        <img src="https://media1.tenor.com/m/GbmxpAUjRsMAAAAC/classroom-of-the-elite-youkoso-jitsuryoku-shijou-shugi-no-kyoushitsu.gif">
+        <button class="watch-btn">отметить как просмотрено</button>
+    </div>
+
+    <div class="anime-card" data-id="ds">
+        <a href="ССЫЛКА_НА_АНИМЕ3" target="_blank">
+            <h2 class="anime-title">тетрадь смерти</h2>
+        </a>
+        <img src="https://media1.tenor.com/m/p26F5ZHEuhQAAAAC/death-note-anime.gif">
+        <button class="watch-btn">отметить как просмотрено</button>
+    </div>
+
+</div>
+
+<script>
+const cards = document.querySelectorAll(".anime-card");
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+let currentFilter = "list";
+
+function updateView() {
+    cards.forEach(card => {
+        const id = card.getAttribute("data-id");
+        const isWatched = localStorage.getItem(id) === "watched";
+
+        if (currentFilter === "list" && !isWatched) {
+            card.style.display = "block";
+        } 
+        else if (currentFilter === "watched" && isWatched) {
+            card.style.display = "block";
+        } 
+        else {
+            card.style.display = "none";
+        }
+    });
+}
+
+cards.forEach(card => {
+    const id = card.getAttribute("data-id");
+    const button = card.querySelector(".watch-btn");
+    const title = card.querySelector(".anime-title");
+
+    if (localStorage.getItem(id) === "watched") {
+        card.classList.add("watched");
+        button.textContent = "просмотрено";
+    }
+
+    button.addEventListener("click", () => {
+        if (localStorage.getItem(id) === "watched") {
+            localStorage.removeItem(id);
+            card.classList.remove("watched");
+            button.textContent = "отметить как просмотрено";
+        } else {
+            localStorage.setItem(id, "watched");
+            card.classList.add("watched");
+            button.textContent = "просмотрено";
+        }
+
+        updateView();
+    });
+});
+
+filterButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelector(".active").classList.remove("active");
+        btn.classList.add("active");
+
+        currentFilter = btn.getAttribute("data-filter");
+        updateView();
+    });
+});
+
+updateView();
+</script>
+
+</body>
+</html>
